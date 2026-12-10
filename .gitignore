@@ -1,0 +1,281 @@
+# =========================================================
+# RAG project (Python + uv)
+# Keep tracked: pyproject.toml, uv.lock, .python-version
+# =========================================================
+
+# ---------- Secrets & environment ----------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.env
+.envrc
+.direnv/
+secrets/
+*.pem
+*.key
+*.crt
+*.p12
+credentials*.json
+service-account*.json
+token.json
+.netrc
+
+# ---------- Virtual environments ----------
+.venv/
+venv/
+env/
+ENV/
+.python-env/
+__pypackages__/
+.pdm-python
+.pdm-build/
+.pixi/
+.conda/
+
+# ---------- Python bytecode & build ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+*.egg
+.installed.cfg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+*.spec
+
+# ---------- Tooling caches ----------
+.cache/
+.uv-cache/
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.pyright/
+cython_debug/
+
+# ---------- Testing & coverage ----------
+.pytest_cache/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+coverage/
+htmlcov/
+*.cover
+*.py,cover
+nosetests.xml
+junit*.xml
+.benchmarks/
+
+# ---------- Jupyter / notebooks ----------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.jupyter/
+profile_default/
+ipython_config.py
+.virtual_documents/
+
+# ---------- RAG: vector stores & indexes ----------
+chroma/
+chroma_db/
+.chroma/
+chromadb/
+qdrant_storage/
+.qdrant/
+lancedb/
+.lancedb/
+milvus_data/
+weaviate_data/
+pgvector_data/
+faiss_index/
+*.faiss
+*.index
+*.annoy
+*.hnsw
+vectorstore/
+vector_store/
+vectordb/
+embeddings_cache/
+storage/
+
+# ---------- RAG: models & ML caches ----------
+models/
+checkpoints/
+*.gguf
+*.ggml
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.ckpt
+.huggingface/
+hf_cache/
+.sentence_transformers/
+nltk_data/
+.ollama/
+
+# ---------- RAG: data & outputs ----------
+# Raw/processed corpora are usually large or private; add !rules to keep samples.
+data/raw/
+data/processed/
+data/interim/
+data/cache/
+outputs/
+output/
+results/
+artifacts/
+*.parquet
+*.feather
+*.arrow
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# ---------- Databases ----------
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ---------- Experiment tracking & LLM observability ----------
+mlruns/
+mlartifacts/
+wandb/
+.wandb/
+lightning_logs/
+runs/
+tensorboard/
+.langchain/
+.langsmith/
+.phoenix/
+.trulens/
+.ragas/
+.deepeval/
+.promptfoo/
+.dvc/tmp/
+.dvc/cache/
+
+# ---------- Logs & temp ----------
+logs/
+*.log
+*.log.*
+*.tmp
+*.temp
+*.bak
+*.orig
+*.pid
+tmp/
+temp/
+scratch/
+nohup.out
+
+# ---------- Web / API servers ----------
+.streamlit/secrets.toml
+.gradio/
+flagged/
+celerybeat-schedule
+celerybeat.pid
+*.sage.py
+instance/
+.webassets-cache
+.scrapy
+
+# ---------- Docker / infra ----------
+docker-compose.override.yml
+.docker/
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# ---------- IDEs & editors ----------
+# JetBrains (PyCharm, IntelliJ, ...)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+.fleet/
+
+# VS Code / Cursor / Windsurf / Zed
+.vscode/
+*.code-workspace
+.history/
+.cursor/
+.windsurf/
+.zed/
+
+# Vim / Neovim
+*.swp
+*.swo
+*.swn
+.*.sw?
+Session.vim
+.netrwhist
+tags
+
+# Emacs
+*~
+\#*\#
+.\#*
+.projectile
+auto-save-list/
+
+# Sublime / others
+*.sublime-project
+*.sublime-workspace
+.spyderproject
+.spyproject
+.ropeproject
+
+# ---------- AI assistants (local settings) ----------
+.claude/settings.local.json
+.aider*
+
+# ---------- OS files ----------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+# Linux
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
