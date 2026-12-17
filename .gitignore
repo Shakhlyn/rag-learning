@@ -279,3 +279,7 @@ $RECYCLE.BIN/
 .directory
 .Trash-*
 .nfs*
+
+
+# miscellaneous
+sample--*.ipynb
