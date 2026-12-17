@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAG in 30 Days: Daily Plan</title>
+<script src="progress/RAG-in-30-Days_Daily-Plan.js"></script>
+<script src="progress-sync.js" data-name="RAG-in-30-Days_Daily-Plan" data-keys="rag-30-plan-v1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f0;--card:#fff;--ink:#14231f;--mut:#5b6b66;--line:#d5ded9;--a:#0f766e;--ok:#0f766e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1816;--card:#16231f;--ink:#e6efeb;--mut:#93a59f;--line:#26362f}}
+:root[data-theme="dark"]{--bg:#0e1816;--card:#16231f;--ink:#e6efeb;--mut:#93a59f;--line:#26362f}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;margin:0;line-height:1.1}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
+header{padding:44px 0 20px}
+h1{font-size:clamp(34px,7vw,56px);font-weight:800;letter-spacing:-.02em}
+header p{color:var(--mut);max-width:60ch;margin:12px 0 0}
+.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.rail .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--mut);margin-bottom:8px}
+.rail .top b{color:var(--ink);font-size:18px;font-family:"Bricolage Grotesque",sans-serif}
+.cells{display:grid;grid-template-columns:repeat(42,1fr);gap:3px}
+.cells a{height:16px;border-radius:3px;background:var(--line);position:relative;overflow:hidden;display:block}
+.cells a i{position:absolute;inset:auto 0 0 0;height:0;background:var(--c);transition:height .25s}
+.cells a:focus-visible{outline:2px solid var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+button{font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mut)}button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.routine{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0}
+.routine h2{font-size:22px;margin-bottom:10px}
+.blocks{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:12px 0 10px;font-size:12px;font-weight:600;color:#fff}
+.blocks span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.routine ul{margin:0;padding-left:18px;color:var(--mut);font-size:14.5px}
+.week{margin-top:38px;--c:var(--w)}
+.wh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--c);padding-bottom:8px}
+.wh h2{font-size:26px}
+.wh small{color:var(--mut);display:block;font-family:"Instrument Sans",sans-serif;font-size:14px;font-weight:400;margin-top:4px}
+.wp{font-size:14px;color:var(--mut);white-space:nowrap}
+.day{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;margin-top:12px}
+.day.done{opacity:.72}
+.dh{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.dh .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;color:var(--c);min-width:52px}
+.dh .t{flex:1;font-weight:600;cursor:pointer;background:none;border:0;text-align:left;padding:0;font-size:16px}
+.dh .h{color:var(--mut);font-size:13px;white-space:nowrap}
+.day.done .t{text-decoration:line-through;text-decoration-color:var(--mut)}
+.chev{width:28px;height:28px;padding:0;line-height:1;border:0;background:none;color:var(--mut);transition:transform .2s}
+.day:not(.closed) .chev{transform:rotate(90deg)}
+.tasks{list-style:none;margin:0;padding:0 16px 14px 56px}
+.day.closed .tasks{display:none}
+.tasks label{display:flex;gap:10px;padding:7px 0;cursor:pointer;font-size:15px;border-top:1px dashed var(--line)}
+.tasks li:first-child label{border-top:0}
+.tasks input:checked+span{color:var(--mut);text-decoration:line-through}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:2px 0 0;border:2px solid var(--mut);border-radius:5px;display:grid;place-content:center;cursor:pointer;background:transparent}
+input[type=checkbox]:checked,input[type=checkbox]:indeterminate{background:var(--c);border-color:var(--c)}
+input[type=checkbox]:checked::after{content:"";width:10px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+input[type=checkbox]:indeterminate::after{content:"";width:9px;height:2px;background:#fff}
+input[type=checkbox]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rest{margin-top:12px;padding:10px 16px;border:1px dashed var(--line);border-radius:10px;color:var(--mut);font-size:14px}
+.res{margin-top:44px}.res h2{font-size:26px;margin-bottom:6px}
+.res ul{padding-left:18px;margin:8px 0 0}.res li{margin:5px 0}
+.res a{color:var(--a);text-underline-offset:3px}
+.src{padding:0 16px 14px 56px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13.5px}
+.src b{color:var(--mut);font-weight:600;margin-right:2px}
+.src a,.src span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg);color:var(--ink);text-decoration:none}
+.src a:hover{border-color:var(--c)}
+.day.closed .src{display:none}
+.src a.pick{background:var(--c);color:#fff;border-color:var(--c);font-weight:600}
+.src.vid em{font-style:normal;color:var(--mut);font-size:12.5px}
+.cmap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:44px}
+.cmap h2{font-size:26px;margin-bottom:6px}.cmap p{color:var(--mut);margin:4px 0 10px;font-size:14.5px}
+.cmap li{margin:7px 0;font-size:14.5px}.cmap a{color:var(--a);text-underline-offset:3px;font-weight:600}
+.src.ex a{border-color:var(--c);border-style:dashed}
+.src.ex a i{font-style:normal;font-size:11.5px;color:var(--mut);margin-left:5px}
+.primer{background:var(--card);border:1px solid var(--line);border-left:5px solid #0e7490;border-radius:12px;padding:18px 20px;margin:18px 0}
+.primer h2{font-size:22px;margin-bottom:6px}.primer p{color:var(--mut);margin:4px 0 10px;font-size:14.5px}
+.primer ol{margin:0;padding-left:22px}.primer li{margin:8px 0;font-size:14.5px}
+.primer a{color:var(--a);font-weight:600;text-underline-offset:3px}.primer small{color:var(--mut)}
+.src.main{padding-top:4px}
+.src.main a{background:#0e7490;border-color:#0e7490;color:#fff;font-weight:600}
+.src.main em{font-style:normal;color:var(--mut);font-size:12.5px}
+.src.main .tag{border:0;background:none;padding:0;font-size:12px;font-weight:700;color:#0e7490}
+.mc{background:var(--card);border:1px solid var(--line);border-left:5px solid #0e7490;border-radius:12px;padding:18px 20px;margin:18px 0}
+.mc h2{font-size:22px;margin-bottom:6px}.mc p{color:var(--mut);margin:4px 0 10px;font-size:14.5px}
+.mc a{color:var(--a);font-weight:600;text-underline-offset:3px}
+.mt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.mt th,.mt td{border-top:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.mt th{font-weight:600;color:var(--mut);font-size:13px}
+.mt b.w{color:#0f766e}.mt b.k{color:#b45309}.mc b.x{color:#be123c}
+.mc ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}.mc li{margin:5px 0}
+@media(max-width:600px){.mt thead{display:none}.mt tr{display:grid;padding:8px 0;border-top:1px solid var(--line)}.mt td{border:0;padding:3px 0}}
+body.hide .day.done{display:none}
+@media (max-width:560px){.primer{padding:16px}.src{padding-left:16px}.dh .h{display:none}.tasks{padding-left:16px}.dh{padding:12px}.cells{gap:2px}}
+@media print{.rail,.tools{display:none}.day.closed .tasks{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>RAG in 30 days</h1>
+<p>A day-by-day build plan for a Python, FastAPI and Postgres engineer. About 4 hours a day, six study days a week, one rest day. New to AI? Do Day 0 first. Each day lists where to learn from, including a beginner-friendly explainer. Week 6 (Days 31-36) then rebuilds the system with LlamaIndex, LangChain and LangGraph, the frameworks most teams use, and Week 7 (Days 37-42) hardens it for production: scale, feedback, reindexing, security, deployment and messy documents. Tick tasks as you finish them; progress saves in this browser.</p>
+</header>
+<div class="rail" id="rail">
+<div class="top"><span><b id="pct">0%</b> complete</span><span id="stat"></span></div>
+<div class="cells" id="cells"></div>
+</div>
+<div class="tools">
+<button id="exp">Expand all</button><button id="col">Collapse all</button><button id="hid">Hide finished days</button><button id="rst">Reset progress</button>
+</div>
+<section class="routine">
+<h2>Daily routine (4 hours)</h2>
+<div class="blocks"><span style="flex:45;background:#0f766e">Learn 45m</span><span style="flex:120;background:#1d4ed8">Build 2h</span><span style="flex:50;background:#b45309">Measure 50m</span><span style="flex:25;background:#7c3aed">Log 25m</span></div>
+<ul>
+<li><b>Learn:</b> read the day's source material before writing code.</li>
+<li><b>Build:</b> implement in your own repo; no copy-pasted framework magic until the Day 29 comparison.</li>
+<li><b>Measure:</b> after any retrieval change, rerun your eval set and record the numbers. From Day 8 onward.</li>
+<li><b>Log:</b> write 5 lines in a decisions file: what changed, the metric, what you'd try next.</li>
+<li><b>Sessions, not deadlines:</b> treat this as 30 focused sessions. If a topic needs two, take two.</li>
+<li><b>Write it yourself:</b> until Day 29, implement chunk_documents, embed_documents, retrieve, hybrid_search, rerank, build_context and evaluate_retrieval yourself.</li>
+<li><b>Measure or skip:</b> keep an advanced technique only if it improves your metrics or fixes a failure you saw. Otherwise time-box it to an hour and move on.</li>
+<li><b>Stay provider-agnostic:</b> call models through your own llm.generate and embedder.embed, so Claude, OpenAI, Google or a local model can be swapped in.</li>
+<li><b>Core stack:</b> Python, FastAPI, PostgreSQL with pgvector, PyMuPDF, Pydantic, NumPy, pytest, Docker. LlamaIndex, LangChain and LangGraph are secondary tools until Week 6, which covers them properly.</li>
+<li><b>Rest day:</b> day 7 of each week. Skim the week's notes, nothing new.</li>
+</ul>
+</section>
+<section class="primer">
+<h2>Day 0: if you're new to AI, start here</h2>
+<p>About 4 hours, in this order. They explain what an LLM and an embedding actually are, with no math background needed. Everything else in the plan builds on these.</p>
+<ol>
+<li><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">Intro to Large Language Models</a> <small>Andrej Karpathy (OpenAI co-founder, ex-Tesla AI lead). 1-hour video: what an LLM is, how it is trained, where it fails.</small></li>
+<li><a href="https://www.3blue1brown.com/lessons/gpt" target="_blank" rel="noopener">Transformers, the tech behind LLMs</a> <small>3Blue1Brown (Grant Sanderson). The clearest visual explanation of how text becomes vectors and predictions.</small></li>
+<li><a href="https://jalammar.github.io/illustrated-word2vec/" target="_blank" rel="noopener">The Illustrated Word2vec</a> <small>Jay Alammar. Picture-by-picture explanation of embeddings and similarity.</small></li>
+<li><a href="https://learn.deeplearning.ai/courses/large-language-models-semantic-search" target="_blank" rel="noopener">Large Language Models with Semantic Search</a> <small>Jay Alammar and Luis Serrano, DeepLearning.AI (free short course). Keyword search, embeddings, dense retrieval and reranking, explained gently.</small></li>
+</ol>
+<p>Optional book: <i>Hands-On Large Language Models</i> by Jay Alammar and Maarten Grootendorst (O'Reilly). Very visual; the semantic search and RAG chapters match Weeks 1-3.</p>
+</section>
+<section class="mc" id="main-course">
+<h2>Main video course: Retrieval Augmented Generation (RAG)</h2>
+<p><a href="https://www.deeplearning.ai/courses/retrieval-augmented-generation" target="_blank" rel="noopener">Zain Hasan, DeepLearning.AI</a>. 5 modules, 49 video lessons, about 26 hours including labs and graded assignments. Free to audit (videos, no certificate). It uses Weaviate and Together AI; you rebuild every idea in your own FastAPI and Postgres app.</p>
+<p><b>Do you need every video?</b> No. Watch the retrieval modules (2, 3, 5) fully, skim the parts that repeat Day 0, and skip the graded assignments, because your daily build replaces them. That fits inside the 45-minute learn block across Weeks 1-4.</p>
+<table class="mt"><thead><tr><th>Module</th><th>How to watch</th><th>Plan days</th></tr></thead><tbody>
+<tr><td>1. RAG Overview</td><td><b class="k">Skim</b> at 1.25x if you did Day 0. Watch the "build your first RAG system" part properly.</td><td>6</td></tr>
+<tr><td>2. Information Retrieval and Search Foundations</td><td><b class="w">Watch all, carefully.</b> The most important module: keyword search, TF-IDF, BM25, semantic search, metadata filtering, hybrid search, Reciprocal Rank Fusion, and evaluating retrieval.</td><td>1, 8, 10, 15</td></tr>
+<tr><td>3. Information Retrieval with Vector Databases</td><td><b class="w">Watch the concept lessons</b> (ANN, HNSW, chunking, query parsing, cross-encoders, reranking). <b class="k">Skim</b> Weaviate API walkthroughs; you use pgvector.</td><td>3, 5, 11, 14</td></tr>
+<tr><td>4. LLMs and Text Generation</td><td><b class="k">Skim</b> LLM basics if Day 0 is done. <b class="w">Watch</b> the parts on prompting with retrieved context, hallucinations and evaluating answers.</td><td>2, 12, 18</td></tr>
+<tr><td>5. RAG Systems in Production</td><td><b class="w">Watch all.</b> Latency and cost trade-offs, monitoring with Phoenix, logging and handling real failures.</td><td>19, 21, 22</td></tr>
+</tbody></table>
+<ul>
+<li><b class="x">Skip:</b> graded assignments (they need the paid PRO plan, and your project replaces them), Together AI and Weaviate account setup, and "Community opportunities".</li>
+<li><b>Lecture notes:</b> optional. Open them only when a lesson didn't click.</li>
+<li><b>Code examples:</b> run them if your access opens them; otherwise that day's build is your lab.</li>
+<li><b>Lesson names:</b> the full lesson list is visible only after you enroll, so each day names the topic to watch. Match it to the lesson title in the course.</li>
+</ul>
+</section>
+<main id="plan"></main>
+<section class="cmap">
+<h2>Video course map</h2>
+<p>The free video backbone, in the order you meet it. Everything is self-paced.</p>
+<ul>
+<li><b>Main course:</b> <a href="https://www.deeplearning.ai/courses/retrieval-augmented-generation" target="_blank" rel="noopener">Retrieval Augmented Generation (RAG)</a>, Zain Hasan, DeepLearning.AI. Free to audit. See the module guide at the top of the page for what to watch, skim and skip.</li>
+<li><a href="https://www.youtube.com/playlist?list=PLfaIDFEXuae2LXbO1_PKyVJiQ23ZztA0x" target="_blank" rel="noopener">RAG From Scratch</a>: Lance Martin, LangChain. Free YouTube series that builds each technique in code. Days 5, 6, 14, 15, 27.</li>
+<li><a href="https://learn.deeplearning.ai/courses/building-evaluating-advanced-rag" target="_blank" rel="noopener">Building and Evaluating Advanced RAG</a>: Jerry Liu (LlamaIndex co-founder) and Anupam Datta. About 2 hours. Days 7, 12, 17.</li>
+<li><a href="https://learn.deeplearning.ai/courses/building-agentic-rag-with-llamaindex" target="_blank" rel="noopener">Building Agentic RAG with LlamaIndex</a>: Jerry Liu. Under an hour. Days 25, 26, 29.</li>
+<li><a href="https://learn.deeplearning.ai/courses/advanced-retrieval-for-ai" target="_blank" rel="noopener">Advanced Retrieval for AI with Chroma</a>, <a href="https://learn.deeplearning.ai/courses/vector-databases-embeddings-applications" target="_blank" rel="noopener">Vector Databases: from Embeddings to Applications</a>, <a href="https://learn.deeplearning.ai/courses/preprocessing-unstructured-data-for-llm-applications" target="_blank" rel="noopener">Preprocessing Unstructured Data</a>, <a href="https://learn.deeplearning.ai/courses/red-teaming-llm-applications" target="_blank" rel="noopener">Red Teaming LLM Applications</a>, <a href="https://learn.deeplearning.ai/courses/ai-agents-in-langgraph" target="_blank" rel="noopener">AI Agents in LangGraph</a>: short DeepLearning.AI courses used on single days.</li>
+<li><a href="https://www.deeplearning.ai/courses/agentic-ai" target="_blank" rel="noopener">Agentic AI</a>: Andrew Ng. Built in raw Python, so it fits the no-framework rule. Free to audit (videos only). Days 25, 27.</li>
+<li><a href="https://parlance-labs.com/education/rag/ben.html" target="_blank" rel="noopener">Beyond the Basics of RAG</a>: Ben Clavié (Answer.AI, retrieval researcher). 30-minute talk; the best single explanation of BM25, hybrid search and reranking. Days 6, 11.</li>
+<li><a href="https://github.com/anthropics/courses" target="_blank" rel="noopener">Anthropic Courses</a>: interactive notebooks for the API and tool use (Days 2, 25).</li>
+<li><a href="https://academy.langchain.com/courses/foundation-introduction-to-langchain-python" target="_blank" rel="noopener">Introduction to LangChain</a> and <a href="https://academy.langchain.com/courses/intro-to-langgraph" target="_blank" rel="noopener">Introduction to LangGraph</a>: LangChain Academy, free. Days 32, 33.</li>
+<li><a href="https://huggingface.co/learn/agents-course/unit2/introduction" target="_blank" rel="noopener">AI Agents Course, Unit 2: frameworks</a>: Hugging Face, free. LlamaIndex and LangGraph units. Days 31, 33, 36.</li>
+<li><a href="https://learn.deeplearning.ai/courses/evaluating-ai-agents" target="_blank" rel="noopener">Evaluating AI Agents</a> and <a href="https://learn.deeplearning.ai/courses/event-driven-agentic-document-workflows" target="_blank" rel="noopener">Event-Driven Agentic Document Workflows</a>: DeepLearning.AI short courses. Days 34, 35.</li>
+</ul>
+<p>Days 4, 7, 9, 13, 16, 17, 20, 23-36, 39 and 41 are not covered by the main course; they use the other courses above or the written sources.</p>
+</section>
+<section class="res">
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">Anthropic, Contextual Retrieval</a> (Day 13)</li>
+<li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector README</a> (Days 3, 10, 15)</li>
+<li><a href="https://huggingface.co/spaces/mteb/leaderboard" target="_blank" rel="noopener">MTEB leaderboard</a> (Day 9)</li>
+<li><a href="https://hamel.dev" target="_blank" rel="noopener">Hamel Husain on evals</a> (Days 7-8, 12)</li>
+<li><a href="https://jxnl.co" target="_blank" rel="noopener">Jason Liu, Systematically Improving RAG</a> (Days 14, 18)</li>
+<li><a href="https://eugeneyan.com" target="_blank" rel="noopener">Eugene Yan, LLM patterns</a> (Day 20)</li>
+<li><a href="https://langfuse.com/docs" target="_blank" rel="noopener">Langfuse docs</a> (Day 19) and <a href="https://docs.ragas.io" target="_blank" rel="noopener">Ragas docs</a> (Day 12)</li>
+<li>Chip Huyen, <i>AI Engineering</i> (O'Reilly): RAG, evaluation and production chapters (Days 12, 24, 29)</li>
+<li>Anthropic Cookbook on GitHub: RAG and tool-use notebooks (Days 2, 25)</li>
+<li><a href="https://developers.llamaindex.ai/python/framework/" target="_blank" rel="noopener">LlamaIndex docs</a> (Days 29, 31, 34, 35)</li>
+<li><a href="https://docs.langchain.com/oss/python/langchain/overview" target="_blank" rel="noopener">LangChain docs</a> and <a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">LangGraph docs</a> (Days 32-36)</li>
+</ul>
+</section>
+</div>
+<script>
+const W=[
+["Week 1: Foundations and naive RAG","Build the first version with no framework.","#0f766e",[
+["Embeddings and similarity",["Read an embeddings API guide; embed 20 sentences","Implement cosine, dot product and Euclidean distance in numpy","Rank the sentences against 5 queries; note why normalized vectors make dot equal cosine","Write 5 lines: what embeddings capture and miss"]],
+["LLM API essentials",["Call an LLM API (Claude or any provider) with a system prompt and streaming","Hide it behind your own interface, llm.generate(prompt) and embedder.embed(texts), so providers can be swapped","Add retry with exponential backoff for rate limits","Return structured JSON, validate it with Pydantic, and estimate cost per request"]],
+["pgvector setup",["Run Postgres with pgvector in Docker","Create a chunks table with a vector column; insert embeddings","Query with the cosine operator and a LIMIT","Build an HNSW index; compare EXPLAIN before and after"]],
+["Document parsing",["Collect 15-20 real documents (PDF, Markdown, HTML)","Parse them with PyMuPDF or a Markdown/HTML converter","Keep page numbers and headings as metadata","List parse failures: tables, columns, headers and footers"]],
+["Chunking",["Implement fixed-size, recursive and heading-aware chunkers with overlap","Store source, page and section with every chunk","Try 200, 500 and 1000 token sizes on 10 sample queries","Record which sizes broke answers and why"]],
+["First end-to-end RAG",["FastAPI /ingest endpoint: parse, chunk, embed, store (write chunk_documents, embed_documents and retrieve yourself, no framework)","FastAPI /ask endpoint: embed the query, top-k, build a prompt with numbered sources","Return answers with citations and an explicit 'I don't know' path","Sanity eval: write 20 real questions, run them, and list the failures you find (this seeds tomorrow's benchmark)"]]]],
+["Week 2: Evaluation and retrieval quality","Measure first, then improve.","#1d4ed8",[
+["Build the eval set",["Expand your Day 6 questions to 50-100 real ones, each with the expected source chunks","Include unanswerable and multi-chunk questions","Store as JSONL; hold out 20% untouched","Tag questions by type (lookup, comparison, multi-hop)"]],
+["Retrieval metrics",["Implement recall@k, MRR and hit rate","Write a pytest-compatible script that runs the whole set and prints a table","Record the baseline numbers","Log each run's config: chunk size, k, model"]],
+["Embedding model choice",["Shortlist 2-3 models from MTEB (retrieval score, dimensions, cost, language)","Re-embed the corpus with each","Compare on your eval set, not the leaderboard","Pick one and record the decision"]],
+["Hybrid search",["Add a tsvector column and GIN index for Postgres full-text search","Run keyword and vector search separately","Fuse with Reciprocal Rank Fusion","Measure against the baseline; keep it only if it helps"]],
+["Reranking",["Add a cross-encoder reranker (Cohere Rerank or a BGE reranker)","Retrieve top 50, rerank to top 5","Measure recall change and added latency","Decide on the candidate count"]],
+["Answer-quality evaluation",["Write a rubric: faithfulness, citation correctness, abstention","Build an LLM-judge; hand-label 20 answers to calibrate it","Try Ragas and compare with your judge","Week review: chart each change's effect"]]]],
+["Week 3: Advanced retrieval","Fix the failure modes your eval set found.","#b45309",[
+["Contextual retrieval",["Read Anthropic's Contextual Retrieval post","Generate a short context for each chunk with an LLM and prompt caching","Embed context plus chunk; add contextual BM25","Measure recall change"]],
+["Query rewriting",["Rewrite follow-up questions into standalone queries","Try multi-query expansion and HyDE","Measure each separately","Keep only what improves your metrics"]],
+["Metadata filtering",["Add filters (source, date, doc type) in SQL","Have the LLM extract filters from the question as JSON","Test pre-filter versus post-filter with an HNSW index","Note the recall pitfalls of filtered ANN search"]],
+["Permissions",["Add tenant and user ACL columns","Enforce access in the SQL query, never in the prompt","Try Postgres row-level security","Write tests proving user A cannot retrieve user B's chunks"]],
+["Advanced chunking",["Only if your eval failures call for it, implement parent-child (small-to-big) retrieval; otherwise time-box to 1 hour and move on","Handle tables and code blocks separately","Dedupe chunks and re-ingest incrementally with content hashes","Rerun the eval set"]],
+["Context assembly",["Order sources to avoid the lost-in-the-middle effect","Enforce a token budget and expand neighbor chunks","Add quote spans to citations","Week review: full eval run, update the decisions log"]]]],
+["Week 4: Production concerns","Make it observable, safe and cheap.","#7c3aed",[
+["Observability",["Set up Langfuse","Trace retrieval, rerank and generation as separate spans","Log latency, tokens and cost per request","Build a view of the slowest 10 requests"]],
+["Guardrails and prompt injection",["Treat retrieved text as untrusted; delimit sources in the prompt","Plant injection payloads in test documents and see what breaks","Abstain when retrieval scores fall below a threshold","Redact PII at ingestion"]],
+["Streaming and async",["Stream answers over SSE from FastAPI","Use asyncpg and concurrent API calls","Add timeouts, retries and a circuit breaker","Test client disconnects mid-stream"]],
+["Caching and cost",["Cache embeddings by content hash","Use prompt caching for stable prefixes","Batch embedding calls","Compute cost per query; consider routing easy queries to a cheaper model"]],
+["Ingestion pipeline",["Move ingestion to a background queue (arq or Celery)","Make jobs idempotent; propagate document updates and deletes","Add a dead-letter path for failed documents","Write an embedding-model migration plan"]],
+["Load test and regression gate",["Load test with Locust or k6; note p95 latency","Run the eval set in CI as a regression gate","Set metric thresholds that fail the build","Write short architecture decision records for the week"]]]],
+["Week 5: Agentic RAG and capstone","Let the model decide when to search, then ship.","#be123c",[
+["Retrieval as a tool",["Expose search as a tool to your LLM (Claude tool use or another provider's function calling)","Implement the tool-use loop with an iteration cap","Let the model refine its own queries","Compare against single-shot retrieval on the eval set"]],
+["Multi-source routing",["Add a second tool (SQL query or another collection)","Add routing between tools","Create 10 multi-hop eval questions","Measure routing accuracy"]],
+["Agent patterns",["Implement retrieve, grade, rewrite, retry as a state machine (hand-rolled first; LangGraph is optional)","Add a self-check step before answering","Skim an overview of GraphRAG (30 minutes max); note when it would be worth it","Cap loops and cost"]],
+["Integrate into your assistant app",["Wire the RAG service into your app's API","Scope data per user","Add conversation memory with query rewriting","Show citations in the UI"]],
+["Framework comparison",["Reimplement ingestion and retrieval in LlamaIndex","Compare code size, latency and eval results with your raw version","Write down what the framework actually buys you, and what, if anything, to adopt","Read Chip Huyen's RAG and evaluation chapters"]],
+["Capstone and write-up",["Produce a final eval report across all stages","Write the README with an architecture diagram","Package with Docker Compose","List gaps and a plan for the next 30 days"]]]],
+["Week 6: Frameworks in practice","Rebuild what you know with the tools teams use at work.","#0e7490",[
+["LlamaIndex deep dive",["Connect LlamaIndex to your existing Postgres with PGVectorStore; note what schema it forces on you","Build an IngestionPipeline (your parser, SentenceSplitter, embedding) with a docstore so reruns skip unchanged documents","Build a query engine with a reranker node postprocessor and source citations","Run your eval set; compare with your raw pipeline and the Day 29 numbers"]],
+["LangChain essentials",["Load your chunks with metadata into PGVector (langchain-postgres)","Build a retriever with metadata filters, then try MMR and a score threshold","Use init_chat_model to swap providers and with_structured_output for your cited-answer schema","Build the RAG chain; run your eval set and log it next to the raw and LlamaIndex runs"]],
+["LangGraph RAG agent",["Rebuild your Day 27 retrieve, grade, rewrite, retry loop as a LangGraph graph","Add a Postgres checkpointer so conversations survive a restart","Add a human-in-the-loop interrupt before low-confidence answers","Compare with your hand-rolled version: lines of code, debuggability, eval results"]],
+["Framework observability and evaluation",["Trace the LlamaIndex and LangChain pipelines with Langfuse (or LangSmith) callbacks","Compare the traces with your Day 19 spans; read the exact prompts each framework sends","Run Ragas through its LangChain and LlamaIndex integrations on your eval set","Try LlamaIndex's built-in evaluators; check them against your calibrated Day 12 judge"]],
+["Framework app in production",["Serve the LangGraph agent (or a LlamaIndex query engine) from your FastAPI app with SSE streaming","Keep framework code behind your own retrieve and answer interfaces so it can be swapped out","Pin framework versions; run the Day 24 eval regression gate on the framework build","Load test; compare p95 latency and memory with the raw service"]],
+["Choosing a framework",["Run the same eval set on raw, LlamaIndex and LangChain/LangGraph; one table: recall@k, faithfulness, p95 latency, cost, lines of code","Skim Haystack and DSPy (30 minutes each); note where each would fit","Write an architecture decision record: what you'd use on a new team project, and why","Turn the comparison into a blog post with your own numbers"]]]],
+["Week 7: Production hardening","Scale it, learn from real use, and run it like a service.","#475569",[
+["Scale and index tuning",["Load a 200k+ chunk corpus (a public dataset such as Wikipedia or arXiv abstracts) with COPY; time the HNSW build","Tune HNSW m, ef_construction and ef_search; chart recall against p95 latency","Try halfvec and binary quantization with rescoring; record index size, build time and recall","Rerun filtered queries at scale; try iterative index scans (pgvector 0.8+) or per-tenant partial indexes"]],
+["Feedback loop",["Add thumbs up/down and an optional comment to /ask; store them with the trace ID","Log every production query; embed and cluster them into topics","Rank topics by volume times failure rate; pick the worst one to fix","Turn 20 real failures into new eval cases; schedule a weekly review"]],
+["Blue-green reindex and versioning",["Carry out your Day 23 migration plan: backfill a second embeddings column or table with the new model in the background","Dual-write new and updated documents to both indexes while the backfill runs","Run the eval set on both; switch reads with a config flag and keep the old index for rollback","Record prompt, model and index versions in every trace so any answer can be reproduced"]],
+["Auth, quotas and data deletion",["Add authentication (JWT or OAuth2 with FastAPI security); derive the tenant from the token, never from the request body","Add per-user rate limits and a monthly token budget per tenant","Implement delete-my-data across chunks, embeddings, caches and traces; prove it with a test","Write an audit log of who retrieved which documents; redact PII from traces"]],
+["Deploy, alerts and runbook",["Deploy to a cloud host with managed Postgres and pgvector; keep secrets in the platform's secret store","Run schema changes with Alembic migrations; set up backups and test a restore","Define SLOs (p95 latency, error rate, abstain rate, daily cost) and alert on them","Add failover to a second LLM provider; write a runbook for provider outage, bad deploy, eval regression and runaway cost"]],
+["Messy documents and connectors",["Route pages with no text layer to OCR (PyMuPDF with Tesseract, or Docling)","Extract tables to Markdown with Docling or Unstructured; add table questions to the eval set","Build one real connector (Google Drive, Confluence, S3 or a Git repo) with incremental sync by modified time and content hash","Track index freshness per source and alert on stale syncs; write a final production-readiness checklist"]]]]
+];
+const D="https://docs.claude.com/en/",CB="https://github.com/anthropics/anthropic-cookbook",PG="https://www.postgresql.org/docs/current/",PC="https://www.pinecone.io/learn/",BEA="https://www.anthropic.com/engineering/building-effective-agents",PGV="https://github.com/pgvector/pgvector",LI="https://docs.llamaindex.ai",OW="https://genai.owasp.org/llm-top-10/",EY="https://eugeneyan.com/writing/llm-patterns/",HM="https://hamel.dev/blog/posts/evals/",CH="Chip Huyen, AI Engineering (book)",LX="https://developers.llamaindex.ai/python/framework/",LC="https://docs.langchain.com/oss/python/";
+const R=[
+[[D+"docs/build-with-claude/embeddings","Anthropic: Embeddings guide"],[PC+"vector-embeddings/","Pinecone: Vector embeddings"],["https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html","NumPy: linalg.norm"]],
+[[D+"api/overview","Anthropic API overview"],[D+"docs/build-with-claude/streaming","Streaming"],[D+"docs/build-with-claude/token-counting","Token counting"],["https://docs.pydantic.dev","Pydantic docs"],[CB,"Anthropic Cookbook"]],
+[[PGV,"pgvector README"],["https://hub.docker.com/r/pgvector/pgvector","pgvector Docker image"],[PG+"using-explain.html","Postgres: EXPLAIN"]],
+[["https://pymupdf.readthedocs.io","PyMuPDF docs"],["https://github.com/microsoft/markitdown","Microsoft MarkItDown"],["https://www.crummy.com/software/BeautifulSoup/bs4/doc/","BeautifulSoup docs"]],
+[[PC+"chunking-strategies/","Pinecone: Chunking strategies"],["https://weaviate.io/blog/chunking-strategies-for-rag","Weaviate: Chunking for RAG"],[CB,"Anthropic Cookbook"]],
+[["https://fastapi.tiangolo.com/tutorial/","FastAPI tutorial"],[D+"docs/build-with-claude/citations","Anthropic: Citations"],[D+"docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations","Reduce hallucinations"],[CB,"Cookbook: RAG notebooks"]],
+[[HM,"Hamel: Your AI Product Needs Evals"],["https://eugeneyan.com/writing/evals/","Eugene Yan: Task-specific evals"],[D+"docs/test-and-evaluate/develop-tests","Anthropic: Create evals"]],
+[["https://en.wikipedia.org/wiki/Mean_reciprocal_rank","Wikipedia: MRR"],[PC+"offline-evaluation/","Pinecone: Retrieval evaluation"],["https://jxnl.co","Jason Liu: Improving RAG"]],
+[["https://huggingface.co/spaces/mteb/leaderboard","MTEB leaderboard"],[D+"docs/build-with-claude/embeddings","Anthropic: Embeddings (Voyage)"],["https://www.sbert.net","Sentence-Transformers docs"]],
+[[PG+"textsearch.html","Postgres: Full-text search"],["https://supabase.com/docs/guides/ai/hybrid-search","Supabase: Hybrid search"],[PC+"hybrid-search-intro/","Pinecone: Hybrid search"]],
+[["https://docs.cohere.com/docs/rerank","Cohere Rerank docs"],["https://www.sbert.net/examples/applications/cross-encoder/README.html","Cross-encoders"],["https://huggingface.co/BAAI/bge-reranker-v2-m3","BGE reranker model"]],
+[["https://docs.ragas.io","Ragas docs"],["https://hamel.dev/blog/posts/llm-judge/","Hamel: LLM-as-judge"],[null,CH+": evaluation chapters"]],
+[["https://www.anthropic.com/news/contextual-retrieval","Anthropic: Contextual Retrieval"],[CB,"Cookbook: contextual embeddings"],[D+"docs/build-with-claude/prompt-caching","Prompt caching"]],
+[["https://arxiv.org/abs/2212.10496","HyDE paper"],["https://jxnl.co","Jason Liu: RAG posts"],[CB,"Anthropic Cookbook"]],
+[[PGV,"pgvector: Filtering section"],[D+"agents-and-tools/tool-use/overview","Anthropic: Tool use (JSON extraction)"]],
+[[PG+"ddl-rowsecurity.html","Postgres: Row security"],[OW,"OWASP LLM Top 10"],[PGV,"pgvector README"]],
+[[PC+"chunking-strategies/","Pinecone: Chunking"],[LI+"/en/stable/module_guides/loading/node_parsers/","LlamaIndex: Node parsers"],["https://docs.python.org/3/library/hashlib.html","Python: hashlib"]],
+[["https://arxiv.org/abs/2307.03172","Paper: Lost in the Middle"],[D+"docs/build-with-claude/prompt-engineering/long-context-tips","Anthropic: Long-context tips"],["https://jxnl.co","Jason Liu"]],
+[["https://langfuse.com/docs","Langfuse docs"],["https://docs.arize.com/phoenix","Arize Phoenix docs"]],
+[[OW,"OWASP LLM Top 10"],["https://simonwillison.net/series/prompt-injection/","Simon Willison: Prompt injection"],[D+"test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks","Anthropic: Mitigate jailbreaks"],["https://microsoft.github.io/presidio/","Microsoft Presidio (PII)"]],
+[["https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse","FastAPI: StreamingResponse"],["https://magicstack.github.io/asyncpg/","asyncpg docs"],["https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events","MDN: Server-sent events"]],
+[[D+"docs/build-with-claude/prompt-caching","Prompt caching"],[D+"docs/build-with-claude/batch-processing","Batch processing"],[EY,"Eugene Yan: LLM patterns"]],
+[["https://arq-docs.helpmanual.io","arq docs"],["https://docs.celeryq.dev","Celery docs"],[null,CH+": production chapters"]],
+[["https://docs.locust.io","Locust docs"],["https://grafana.com/docs/k6/","k6 docs"],["https://docs.github.com/en/actions","GitHub Actions docs"]],
+[[D+"agents-and-tools/tool-use/overview","Anthropic: Tool use"],[BEA,"Anthropic: Building effective agents"],[CB,"Cookbook: tool use"]],
+[[BEA,"Building effective agents (routing)"],[D+"agents-and-tools/tool-use/overview","Anthropic: Tool use"],[EY,"Eugene Yan: LLM patterns"]],
+[["https://langchain-ai.github.io/langgraph/","LangGraph docs"],["https://arxiv.org/abs/2310.11511","Self-RAG paper"],["https://microsoft.github.io/graphrag/","Microsoft GraphRAG"]],
+[["https://fastapi.tiangolo.com/tutorial/dependencies/","FastAPI: Dependencies"],[PG+"ddl-rowsecurity.html","Postgres: Row security"],[null,"Your own app's API contract"]],
+[[LI+"/en/stable/getting_started/starter_example/","LlamaIndex: Starter"],[LI,"LlamaIndex docs"],[null,CH+": RAG chapter"]],
+[["https://arxiv.org/abs/2005.11401","Original RAG paper (Lewis et al.)"],["https://docs.docker.com/compose/","Docker Compose docs"],[EY,"Eugene Yan: LLM patterns"],["https://mermaid.js.org","Mermaid (diagrams)"]],
+[[LX+"module_guides/loading/ingestion_pipeline/","LlamaIndex: Ingestion pipeline"],[LX+"module_guides/querying/node_postprocessors/","LlamaIndex: Node postprocessors"],[LX+"module_guides/deploying/query_engine/","LlamaIndex: Query engine"]],
+[[LC+"integrations/vectorstores/pgvector","LangChain: PGVector integration"],["https://github.com/langchain-ai/langchain-postgres","langchain-postgres (GitHub)"],[LC+"langchain/models","LangChain: Models"],[LC+"langchain/structured-output","LangChain: Structured output"]],
+[[LC+"langgraph/graph-api","LangGraph: Graph API"],[LC+"langgraph/persistence","LangGraph: Persistence"],[LC+"langgraph/add-memory","LangGraph: Memory"],[LC+"langgraph/workflows-agents","LangGraph: Workflows and agents"]],
+[["https://langfuse.com/integrations/frameworks/llamaindex","Langfuse: LlamaIndex integration"],["https://docs.langchain.com/langsmith/evaluation","LangSmith: Evaluation"],["https://docs.ragas.io/en/stable/howtos/integrations/","Ragas: Integrations"],[LX+"module_guides/evaluating/","LlamaIndex: Evaluating"]],
+[["https://developers.llamaindex.ai/python/llamaagents/workflows/","LlamaIndex: Workflows"],[LC+"langgraph/persistence","LangGraph: Persistence"],["https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse","FastAPI: StreamingResponse"]],
+[["https://haystack.deepset.ai/overview/intro","Haystack: Introduction"],["https://dspy.ai/","DSPy docs"],["https://hamel.dev/blog/posts/prompt/","Hamel: Show me the prompt"]],
+[[PGV+"#hnsw","pgvector: HNSW options"],[PGV+"#half-precision-indexing","pgvector: Half-precision indexing"],[PG+"sql-copy.html","Postgres: COPY"],["https://supabase.com/docs/guides/ai/going-to-prod","Supabase: Going to production"]],
+[["https://scikit-learn.org/stable/modules/clustering.html","scikit-learn: Clustering"],["https://maartengr.github.io/BERTopic/","BERTopic docs"],["https://langfuse.com/docs","Langfuse: Scores and feedback"]],
+[[PG+"sql-createindex.html","Postgres: CREATE INDEX CONCURRENTLY"],["https://stripe.com/blog/online-migrations","Stripe: Online migrations at scale"],["https://alembic.sqlalchemy.org","Alembic docs"]],
+[["https://fastapi.tiangolo.com/tutorial/security/","FastAPI: Security"],["https://owasp.org/API-Security/","OWASP API Security Top 10"],["https://github.com/laurentS/slowapi","slowapi (rate limiting)"],[OW,"OWASP LLM Top 10"]],
+[["https://alembic.sqlalchemy.org/en/latest/tutorial.html","Alembic tutorial"],[PG+"backup.html","Postgres: Backup and restore"],["https://sre.google/sre-book/service-level-objectives/","Google SRE: Service level objectives"],["https://sre.google/workbook/alerting-on-slos/","Google SRE: Alerting on SLOs"]],
+[["https://docling-project.github.io/docling/","Docling docs"],["https://pymupdf.readthedocs.io/en/latest/recipes-ocr.html","PyMuPDF: OCR recipes"],["https://docs.unstructured.io","Unstructured docs"],["https://developers.google.com/drive/api/guides/manage-changes","Google Drive API: Track changes"]]
+];
+const DL="https://learn.deeplearning.ai/courses/";
+const V={
+vdb:[DL+"vector-databases-embeddings-applications","Vector Databases: from Embeddings to Applications","Weaviate x DeepLearning.AI"],
+prep:[DL+"preprocessing-unstructured-data-for-llm-applications","Preprocessing Unstructured Data for LLM Applications","Unstructured x DeepLearning.AI"],
+rfs:["https://www.youtube.com/playlist?list=PLfaIDFEXuae2LXbO1_PKyVJiQ23ZztA0x","RAG From Scratch (YouTube)","Lance Martin, LangChain"],
+bev:[DL+"building-evaluating-advanced-rag","Building and Evaluating Advanced RAG","Jerry Liu (LlamaIndex) and Anupam Datta (TruEra), ~2 h"],
+zh:["https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag","Retrieval Augmented Generation (RAG)","Zain Hasan, DeepLearning.AI on Coursera, ~3 weeks at 10 h/week"],
+chroma:[DL+"advanced-retrieval-for-ai","Advanced Retrieval for AI with Chroma","Chroma x DeepLearning.AI"],
+agentic:[DL+"building-agentic-rag-with-llamaindex","Building Agentic RAG with LlamaIndex","Jerry Liu (LlamaIndex), ~45 min"],
+lg:[DL+"ai-agents-in-langgraph","AI Agents in LangGraph","Harrison Chase (LangChain)"],
+red:[DL+"red-teaming-llm-applications","Red Teaming LLM Applications","Giskard x DeepLearning.AI"],
+anth:["https://github.com/anthropics/courses","Anthropic Courses (interactive notebooks)","Anthropic"],
+hfli:["https://huggingface.co/learn/agents-course/unit2/llama-index/introduction","AI Agents Course: LlamaIndex unit","Hugging Face (free)"],
+lca:["https://academy.langchain.com/courses/foundation-introduction-to-langchain-python","Introduction to LangChain (Python)","LangChain Academy (free)"],
+lga:["https://academy.langchain.com/courses/intro-to-langgraph","Introduction to LangGraph","LangChain Academy (free)"],
+evag:[DL+"evaluating-ai-agents","Evaluating AI Agents","Arize x DeepLearning.AI"],
+wf:[DL+"event-driven-agentic-document-workflows","Event-Driven Agentic Document Workflows","LlamaIndex x DeepLearning.AI"]};
+const C=[[V.vdb,"embedding and similarity-search lessons"],[V.anth,"API and tool-use notebooks"],[V.vdb,"ANN and HNSW lessons"],[V.prep,"the whole course"],[V.rfs,"Part 2: Indexing"],[V.rfs,"Parts 1, 3, 4: overview, retrieval, generation"],[V.bev,"intro and Advanced RAG Pipeline lessons"],[V.zh,"Module 1: retrieval basics and evaluation"],[V.chroma,"the embedding adaptors lesson"],[V.zh,"Module 1: BM25, semantic search, RRF, hybrid"],[V.zh,"Module 2: chunking, query parsing, reranking"],[V.bev,"RAG Triad lesson: groundedness, answer relevance"],null,[V.rfs,"Parts 5-9: query translation (multi-query, RAG-fusion, HyDE)"],[V.rfs,"Parts 10-11: routing and query construction"],null,[V.bev,"sentence-window and auto-merging lessons"],null,null,[V.red,"the whole course"],null,null,null,null,[V.agentic,"tool-calling and agent reasoning-loop lessons"],[V.agentic,"router query engine lesson"],[V.lg,"the whole course, plus Self-RAG in RAG From Scratch Part 16"],null,[V.agentic,"multi-document agent lesson"],null,[V.hfli,"the whole unit (components, tools, workflows)"],[V.lca,"the modules on models, retrieval and structured output"],[V.lga,"modules 1-3: graphs, state, memory, human-in-the-loop"],[V.evag,"the tracing and evaluation lessons"],[V.wf,"the workflow lessons, if you serve LlamaIndex"],null,null,null,null,null,null,[V.prep,"the table and image extraction lessons"]];
+const S=[[PC+"vector-embeddings/","Pinecone: Vector embeddings"],[D+"api/overview","Anthropic API overview"],[PGV,"pgvector README"],[V.prep[0],"Unstructured preprocessing course"],[PC+"chunking-strategies/","Pinecone: Chunking strategies"],[V.rfs[0],"RAG From Scratch, Parts 1-4"],[HM,"Hamel: Your AI Product Needs Evals"],[PC+"offline-evaluation/","Pinecone: Retrieval evaluation"],["https://huggingface.co/spaces/mteb/leaderboard","MTEB leaderboard"],["https://supabase.com/docs/guides/ai/hybrid-search","Supabase: Hybrid search"],["https://docs.cohere.com/docs/rerank","Cohere Rerank docs"],["https://hamel.dev/blog/posts/llm-judge/","Hamel: LLM-as-judge"],["https://www.anthropic.com/news/contextual-retrieval","Anthropic: Contextual Retrieval"],[V.rfs[0],"RAG From Scratch, Parts 5-9"],[PGV,"pgvector: filtering"],[PG+"ddl-rowsecurity.html","Postgres: Row security"],[V.bev[0],"Building and Evaluating Advanced RAG"],["https://arxiv.org/abs/2307.03172","Paper: Lost in the Middle"],["https://langfuse.com/docs","Langfuse docs"],[OW,"OWASP LLM Top 10"],["https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse","FastAPI: StreamingResponse"],[D+"docs/build-with-claude/prompt-caching","Prompt caching"],["https://arq-docs.helpmanual.io","arq docs"],["https://docs.locust.io","Locust docs"],[D+"agents-and-tools/tool-use/overview","Anthropic: Tool use"],[BEA,"Building effective agents"],["https://langchain-ai.github.io/langgraph/","LangGraph docs"],["https://fastapi.tiangolo.com/tutorial/dependencies/","FastAPI: Dependencies"],[LI+"/en/stable/getting_started/starter_example/","LlamaIndex: Starter"],["https://arxiv.org/abs/2005.11401","Original RAG paper"],[LX+"integrations/vector_stores/postgres/","LlamaIndex: Postgres vector store"],[LC+"langchain/knowledge-base","LangChain: Build a semantic search engine"],[LC+"langgraph/agentic-rag","LangGraph: Build a custom RAG agent"],["https://langfuse.com/integrations/frameworks/langchain","Langfuse: LangChain and LangGraph tracing"],[LC+"langgraph/streaming","LangGraph: Streaming"],["https://huggingface.co/learn/agents-course/unit2/introduction","Hugging Face: Introduction to agentic frameworks"],["https://supabase.com/docs/guides/ai/vector-indexes/hnsw-indexes","Supabase: HNSW indexes"],["https://jxnl.co","Jason Liu: Systematically improving RAG"],["https://martinfowler.com/bliki/BlueGreenDeployment.html","Martin Fowler: Blue-green deployment"],["https://fastapi.tiangolo.com/tutorial/security/","FastAPI: Security"],["https://fastapi.tiangolo.com/deployment/concepts/","FastAPI: Deployment concepts"],["https://docling-project.github.io/docling/","Docling docs"]];
+const extra=n=>{const p=S[n-1],c=C[n-1],e=E[n-1]||[];return `<div class="src"><b>Start here</b><a class="pick" href="${p[0]}" target="_blank" rel="noopener">${p[1]}</a></div>`+main(n)+`<div class="src vid"><b>Also watch</b>`+(c?`<a href="${c[0][0]}" target="_blank" rel="noopener">${c[0][1]}</a><em>${c[0][2]}. Watch: ${c[1]}</em>`:(Z[n-1]?`<span>Nothing extra needed today.</span>`:`<span>No strong free course for this day. The sources below are the best route.</span>`))+`</div><div class="src ex"><b>Explained simply</b>`+e.map(x=>`<a href="${x[0]}" target="_blank" rel="noopener">${x[1]}<i>${x[2]}</i></a>`).join("")+`</div>`};
+const E=[
+[["https://jalammar.github.io/illustrated-word2vec/","The Illustrated Word2vec","article"],["https://simonwillison.net/2023/Oct/23/embeddings/","Simon Willison: Embeddings explained","article"]],
+[["https://www.youtube.com/watch?v=zjkBMFhNj_g","Karpathy: Intro to LLMs","video"],["https://github.com/anthropics/prompt-eng-interactive-tutorial","Anthropic: Prompt engineering tutorial","notebooks"]],
+[["https://www.pinecone.io/learn/series/faiss/hnsw/","Pinecone: HNSW explained","article"],["https://supabase.com/docs/guides/database/extensions/pgvector","Supabase: pgvector guide","article"]],
+[["https://huggingface.co/learn/cookbook/advanced_rag","Hugging Face: Advanced RAG walkthrough","notebook"]],
+[["https://research.trychroma.com/evaluating-chunking","Chroma: Evaluating chunking strategies","research"],["https://github.com/FullStackRetrieval-com/RetrievalTutorials/blob/main/tutorials/LevelsOfTextSplitting/5_Levels_Of_Text_Splitting.ipynb","Greg Kamradt: 5 levels of text splitting","notebook"]],
+[["https://parlance-labs.com/education/rag/ben.html","Ben Clavié: Beyond the Basics of RAG","video"],["https://huggingface.co/learn/cookbook/advanced_rag","Hugging Face: Advanced RAG walkthrough","notebook"]],
+[["https://hamel.dev/blog/posts/field-guide/","Hamel: Field guide to improving AI products","article"],["https://hamel.dev/blog/posts/evals-faq/","Hamel: Evals FAQ","article"]],
+[["https://hamel.dev/notes/llm/rag/beyond-naive-rag.html","Hamel et al.: Beyond Naive RAG (modern evaluation chapter)","free book"]],
+[["https://cohere.com/llmu/what-is-semantic-search","Cohere LLM University: Semantic search","article"],["https://huggingface.co/blog/mteb","Hugging Face: What MTEB measures","article"]],
+[["https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables","Elastic: BM25 explained","article"],["https://weaviate.io/blog/hybrid-search-explained","Weaviate: Hybrid search explained","article"]],
+[["https://www.pinecone.io/learn/series/rag/rerankers/","Pinecone: Rerankers and two-stage retrieval","article"],["https://parlance-labs.com/education/rag/ben.html","Ben Clavié: reranking section","video"]],
+[["https://hamel.dev/blog/posts/llm-judge/","Hamel: Using LLM-as-a-judge","article"],["https://eugeneyan.com/writing/llm-evaluators/","Eugene Yan: LLM evaluators","article"]],
+[["https://www.anthropic.com/news/contextual-retrieval","Anthropic: Contextual Retrieval (read slowly, with diagrams)","article"]],
+[["https://blog.langchain.dev/query-transformations/","LangChain blog: Query transformations","article"]],
+[["https://www.pinecone.io/learn/vector-search-filtering/","Pinecone: Vector search filtering","article"]],
+[["https://supabase.com/docs/guides/database/postgres/row-level-security","Supabase: Row level security guide","article"]],
+[["https://research.trychroma.com/evaluating-chunking","Chroma: Evaluating chunking strategies","research"]],
+[["https://research.trychroma.com/context-rot","Chroma: Context rot","research"]],
+[["https://applied-llms.org","What We Learned from a Year of Building with LLMs","article"]],
+[["https://simonwillison.net/2023/Apr/14/worst-that-can-happen/","Simon Willison: Prompt injection, worst case","article"],["https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/","Simon Willison: The lethal trifecta","article"]],
+[["https://realpython.com/async-io-python/","Real Python: Async IO walkthrough","article"]],
+[["https://huyenchip.com/2024/07/25/genai-platform.html","Chip Huyen: Building a GenAI platform","article"]],
+[["https://huyenchip.com/2024/07/25/genai-platform.html","Chip Huyen: Building a GenAI platform","article"],["https://fastapi.tiangolo.com/tutorial/background-tasks/","FastAPI: Background tasks","article"]],
+[["https://applied-llms.org","Applied LLMs: operational lessons","article"]],
+[["https://www.deeplearning.ai/courses/agentic-ai","Andrew Ng: Agentic AI (tool use module)","video course"],["https://huggingface.co/learn/agents-course","Hugging Face: AI Agents course","course"]],
+[["https://lilianweng.github.io/posts/2023-06-23-agent/","Lilian Weng: LLM-powered agents","article"]],
+[["https://www.deeplearning.ai/courses/agentic-ai","Andrew Ng: Agentic AI (reflection and planning modules)","video course"],["https://huggingface.co/learn/agents-course","Hugging Face: Agentic RAG unit","course"]],
+[["https://applied-llms.org","Applied LLMs: product lessons","article"]],
+[["https://hamel.dev/blog/posts/prompt/","Hamel: Show me the prompt (what frameworks hide)","article"]],
+[["https://hamel.dev/notes/llm/rag/beyond-naive-rag.html","Hamel et al.: Beyond Naive RAG (what to learn next)","free book"]],
+[[LX+"understanding/","LlamaIndex: Building an LLM application (concepts tour)","guide"]],
+[[LC+"langchain/retrieval","LangChain: How retrieval fits together","article"]],
+[["https://huggingface.co/learn/agents-course/unit2/langgraph/introduction","Hugging Face: LangGraph unit","course"]],
+[["https://hamel.dev/blog/posts/prompt/","Hamel: Show me the prompt (read your traces this way)","article"]],
+[["https://www.llamaindex.ai/blog/introducing-workflows-beta-a-new-way-to-create-complex-ai-applications-with-llamaindex","LlamaIndex: Why Workflows exist","article"],["https://www.anthropic.com/research/building-effective-agents","Anthropic: Building effective agents (when to use frameworks)","article"]],
+[["https://www.langchain.com/blog/how-to-think-about-agent-frameworks","LangChain: How to think about agent frameworks","article"],["https://minimaxir.com/2023/07/langchain-problem/","Max Woolf: The problem with LangChain (a critic's view, 2023)","article"]],
+[["https://www.pinecone.io/learn/series/faiss/product-quantization/","Pinecone: Vector quantization explained","article"],["https://www.pinecone.io/learn/series/faiss/hnsw/","Pinecone: HNSW explained","article"]],
+[["https://eugeneyan.com/writing/llm-patterns/","Eugene Yan: Collect user feedback (LLM patterns)","article"],["https://hamel.dev/blog/posts/field-guide/","Hamel: Field guide to improving AI products","article"]],
+[["https://stripe.com/blog/online-migrations","Stripe: Online migrations, step by step","article"]],
+[["https://fastapi.tiangolo.com/tutorial/security/first-steps/","FastAPI: Security first steps","tutorial"],["https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/","Simon Willison: The lethal trifecta","article"]],
+[["https://sre.google/workbook/alerting-on-slos/","Google SRE: Alerting on SLOs","book chapter"]],
+[["https://pymupdf.readthedocs.io/en/latest/recipes-ocr.html","PyMuPDF: OCR recipes","guide"]]
+];
+const ZU="https://www.deeplearning.ai/courses/retrieval-augmented-generation";
+const Z=[[2,"semantic search and embeddings lessons"],[4,"how LLMs generate text (skim if Day 0 is done)"],[3,"approximate nearest neighbours and HNSW lessons"],null,[3,"chunking lessons"],[1,"the first RAG system lessons"],null,[2,"evaluating retrieval lessons"],null,[2,"keyword search, TF-IDF, BM25, hybrid search and Reciprocal Rank Fusion"],[3,"cross-encoders and reranking lessons"],[4,"hallucinations and evaluating answers"],null,[3,"query parsing lessons"],[2,"metadata filtering lessons"],null,null,[4,"prompting with retrieved context"],[5,"monitoring and logging lessons (Phoenix)"],null,[5,"latency trade-off lessons"],[5,"cost and quality trade-off lessons"],null,null,null,null,null,null,null,null,null,null,null,null,null,null,[5,"quantization lessons"],[5,"customized evaluation lessons"],null,[5,"security lessons"],null,[5,"multimodal RAG lessons"]];
+const main=n=>{const z=Z[n-1];return z?`<div class="src main"><b>Main course</b><a href="${ZU}" target="_blank" rel="noopener">Zain Hasan RAG course</a><span class="tag">Module ${z[0]}</span><em>Watch: ${z[1]}</em></div>`:""};
+const KEY="rag-30-plan-v1";let s={};
+try{s=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const days=[];let n=0,html="",cells="";
+W.forEach((w,wi)=>{
+html+=`<section class="week" style="--w:${w[2]}" data-w="${wi}"><div class="wh"><h2>${w[0]}<small>${w[1]}</small></h2><span class="wp" data-wp="${wi}"></span></div>`;
+w[3].forEach(d=>{n++;const ids=d[1].map((_,i)=>`d${n}t${i}`);days.push({n,wi,ids,c:w[2]});
+cells+=`<a href="#day${n}" title="Day ${n}: ${d[0]}" style="--c:${w[2]}"><i></i></a>`;
+html+=`<article class="day closed" id="day${n}" style="--c:${w[2]}"><div class="dh"><input type="checkbox" data-day="${n}" aria-label="Day ${n} complete"><span class="n">Day ${n}</span><button class="t" data-tog="${n}">${d[0]}</button><span class="h">4 h</span><button class="chev" data-tog="${n}" aria-label="Toggle">&#9656;</button></div><ul class="tasks">${d[1].map((t,i)=>`<li><label><input type="checkbox" data-id="${ids[i]}"><span>${t}</span></label></li>`).join("")}</ul>${extra(n)}<div class="src"><b>More sources</b>${(R[n-1]||[]).map(r=>r[0]?`<a href="${r[0]}" target="_blank" rel="noopener">${r[1]}</a>`:`<span>${r[1]}</span>`).join("")}</div></article>`;});
+html+=`<div class="rest">Rest day: skim this week's notes and decisions log. Nothing new.</div></section>`;});
+document.getElementById("plan").innerHTML=html;
+document.getElementById("cells").innerHTML=cells;
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+function refresh(){
+let tot=0,done=0,dd=0;const wt={},wd={};
+days.forEach(d=>{const k=d.ids.filter(i=>s[i]).length,all=d.ids.length;tot+=all;done+=k;
+wt[d.wi]=(wt[d.wi]||0)+1;if(k===all){dd++;wd[d.wi]=(wd[d.wi]||0)+1}
+const el=$("#day"+d.n),cb=el.querySelector("[data-day]");
+cb.checked=k===all;cb.indeterminate=k>0&&k<all;el.classList.toggle("done",k===all);
+d.ids.forEach(i=>{$(`[data-id="${i}"]`).checked=!!s[i]});
+$$(".cells a")[d.n-1].firstChild.style.height=(k/all*100)+"%"});
+Object.keys(wt).forEach(w=>$(`[data-wp="${w}"]`).textContent=(wd[w]||0)+" / "+wt[w]+" days");
+$("#pct").textContent=Math.round(done/tot*100)+"%";
+$("#stat").textContent=dd+" of "+days.length+" days done · ~"+Math.round(done/tot*days.length*4)+" of "+days.length*4+" h";
+save()}
+$("#plan").addEventListener("change",e=>{const t=e.target;
+if(t.dataset.day){const d=days[t.dataset.day-1];d.ids.forEach(i=>{if(t.checked)s[i]=1;else delete s[i]})}
+else if(t.dataset.id){if(t.checked)s[t.dataset.id]=1;else delete s[t.dataset.id]}
+refresh()});
+$("#plan").addEventListener("click",e=>{const b=e.target.closest("[data-tog]");if(b)$("#day"+b.dataset.tog).classList.toggle("closed")});
+$("#exp").onclick=()=>$$(".day").forEach(d=>d.classList.remove("closed"));
+$("#col").onclick=()=>$$(".day").forEach(d=>d.classList.add("closed"));
+$("#hid").onclick=e=>{document.body.classList.toggle("hide");e.target.textContent=document.body.classList.contains("hide")?"Show finished days":"Hide finished days"};
+$("#rst").onclick=()=>{if(confirm("Clear all progress?")){s={};refresh()}};
+refresh();
+const first=days.find(d=>d.ids.some(i=>!s[i]));if(first)$("#day"+first.n).classList.remove("closed");
+</script>
+</body>
+</html>
