@@ -137,7 +137,7 @@ nltk_data/
 .ollama/
 
 # ---------- RAG: data & outputs ----------
-# Raw/processed corpora are usually large or private; add !rules to keep samples.
+# Raw/processed corpora are usually large or private; add !rules to keep doc_parsing_samples.
 data/raw/
 data/processed/
 data/interim/
