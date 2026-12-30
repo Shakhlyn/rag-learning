@@ -140,6 +140,7 @@ nltk_data/
 # Raw/processed corpora are usually large or private; add !rules to keep doc_parsing_samples.
 data/raw/
 data/processed/
+data/example_files
 data/interim/
 data/cache/
 outputs/
